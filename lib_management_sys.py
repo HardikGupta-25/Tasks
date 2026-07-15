@@ -57,4 +57,3 @@ book3 = Book(103, "Awesome", "chris M Thomas")
 books = [book1, book2, book3]
 
 
-\
