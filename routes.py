@@ -7,6 +7,7 @@ from library import (
     issue_book,
     return_book,
     check_availability,
+    delete_book,
 )
 
 router = APIRouter()
@@ -46,3 +47,7 @@ def issue(book_id: int):
 @router.put("/books/{book_id}/return")
 def return_book_api(book_id: int):
     return return_book(book_id)
+
+@router.delete("/books/{book_id}")
+def delete(book_id: int):
+    return delete_book(book_id)

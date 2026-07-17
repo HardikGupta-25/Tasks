@@ -83,3 +83,17 @@ def check_availability(book_id):
         "available": book.check_availability(),
         "copies": book.copies,
     }
+
+def delete_book(book_id):
+    book = find_book(book_id)
+
+    if not book:
+        return {"message": "Book not found."}
+
+    books.remove(book)
+
+    return {
+        "message": "Book deleted successfully.",
+        "book_id": book_id,
+        "title": book.title,
+    }

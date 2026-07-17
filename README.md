@@ -1,276 +1,99 @@
-# 📚 Library Management System
+# Library Management System
 
-A simple REST API-based Library Management System built using **Python** and **FastAPI**. The application allows users to manage books in a library by adding books, viewing available books, issuing books, returning books, and checking book availability.
+A simple **Library Management System** built with **Python** and **FastAPI**. I created this project to practice Object-Oriented Programming (OOP) concepts and learn how to build REST APIs using FastAPI.
+
+The system allows users to add, view, issue, return, and delete books. It also keeps track of the number of available copies of each book.
 
 ---
 
-## 🚀 Features
+# Features
 
 - View all books
-- Add a new book
-- Automatically generate unique Book IDs
-- Prevent duplicate books by increasing the copy count
-- Issue a book
-- Return a book
+- Add new books
+- Automatically generate Book IDs
+- Increase the copy count when the same book is added again
 - Check book availability
-- RESTful API using FastAPI
+- Issue and return books
+- Delete books
+- Test APIs using Swagger UI
 
 ---
 
-## 🛠️ Technologies Used
+# Technologies Used
 
-- Python 3.x
+- Python
 - FastAPI
 - Uvicorn
 - Pydantic
 
 ---
 
-## 📂 Project Structure
+# Project Structure
 
-```
+```text
 library_management_system/
 │
-├── main.py          # FastAPI application and API endpoints
-├── library.py       # Business logic for library operations
-├── models.py        # Book model/class
-├── README.md
+├── main.py          # FastAPI application
+├── routes.py        # API endpoints
+├── library.py       # Library business logic
+├── models.py        # Book class
+└── README.md
 ```
 
 ---
 
-## 📥 Installation
+# How to Run
 
-### 1. Clone the repository
-
-```bash
-git clone <repository-url>
-```
-
-### 2. Navigate to the project
+Install the required packages:
 
 ```bash
-cd library_management_system
+py -m pip install fastapi uvicorn
 ```
 
-### 3. Create a virtual environment (Optional)
-
-Windows
+Start the server:
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+py -m uvicorn main:app --reload
 ```
 
-Linux/macOS
+Once the server is running, open Swagger UI:
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-### 4. Install dependencies
-
-```bash
-pip install fastapi uvicorn
-```
-
----
-
-## ▶️ Running the Project
-
-Start the FastAPI server using:
-
-```bash
-uvicorn main:app --reload
-```
-
-The server will start at:
-
-```
-http://127.0.0.1:8000
-```
-
----
-
-## 📖 API Documentation
-
-FastAPI automatically generates API documentation.
-
-Swagger UI:
-
-```
+```text
 http://127.0.0.1:8000/docs
 ```
 
-ReDoc:
-
-```
-http://127.0.0.1:8000/redoc
-```
+You can test all the APIs directly from there.
 
 ---
 
-## 📌 API Endpoints
+# API Endpoints
 
-### Home
-
-| Method | Endpoint | Description     |
-| ------ | -------- | --------------- |
-| GET    | `/`      | Welcome message |
-
----
-
-### Display All Books
-
-| Method | Endpoint |
-| ------ | -------- |
-| GET    | `/books` |
-
-Example Response
-
-```json
-[
-  {
-    "book_id": 101,
-    "title": "Harry Potter",
-    "author": "J.K Rowling",
-    "copies": 2,
-    "available": true
-  }
-]
-```
+| Method | Endpoint                  | Description             |
+| ------ | ------------------------- | ----------------------- |
+| GET    | `/`                       | Welcome message         |
+| GET    | `/books`                  | View all books          |
+| GET    | `/books/{book_id}`        | Check book availability |
+| POST   | `/books`                  | Add a new book          |
+| PUT    | `/books/{book_id}/issue`  | Issue a book            |
+| PUT    | `/books/{book_id}/return` | Return a book           |
+| DELETE | `/books/{book_id}`        | Delete a book           |
 
 ---
 
-### Add Book
+# Default Books
 
-| Method | Endpoint |
-| ------ | -------- |
-| POST   | `/books` |
+The application starts with three books:
 
-Request Body
+- **Harry Potter** by J.K Rowling
+- **Stay Cool** by Hardik Gupta
+- **Awesome** by Chris M Thomas
 
-```json
-{
-  "title": "Python Programming",
-  "author": "John Doe"
-}
-```
-
-Example Response
-
-```json
-{
-  "message": "Book added successfully.",
-  "book_id": 104
-}
-```
-
-If the book already exists, the number of copies is increased instead of creating a duplicate entry.
+Each book starts with one copy. If the same book is added again, its copy count is increased instead of creating a duplicate entry.
 
 ---
 
-### Check Book Availability
-
-| Method | Endpoint           |
-| ------ | ------------------ |
-| GET    | `/books/{book_id}` |
-
-Example
-
-```
-GET /books/101
-```
-
----
-
-### Issue a Book
-
-| Method | Endpoint                 |
-| ------ | ------------------------ |
-| PUT    | `/books/{book_id}/issue` |
-
-Example Response
-
-```json
-{
-  "message": "Book issued successfully."
-}
-```
-
----
-
-### Return a Book
-
-| Method | Endpoint                  |
-| ------ | ------------------------- |
-| PUT    | `/books/{book_id}/return` |
-
-Example Response
-
-```json
-{
-  "message": "Book returned successfully."
-}
-```
-
----
-
-## 📚 Default Books
-
-The application starts with the following books:
-
-| Book ID | Title        | Author         |
-| ------- | ------------ | -------------- |
-| 101     | Harry Potter | J.K Rowling    |
-| 102     | Stay Cool    | Hardik Gupta   |
-| 103     | Awesome      | Chris M Thomas |
-
----
-
-## 🔄 Project Workflow
-
-```
-Client (Postman / Browser)
-
-        │
-        ▼
-
-FastAPI Endpoints (main.py)
-
-        │
-        ▼
-
-Business Logic (library.py)
-
-        │
-        ▼
-
-Book Model (models.py)
-
-        │
-        ▼
-
-JSON Response
-```
-
----
-
-## 📌 Future Improvements
-
-- Store books in a database (MySQL/MongoDB)
-- User authentication
-- Borrower management
-- Due date tracking
-- Fine calculation
-- Book search by title or author
-- Delete and update book details
-
----
-
-## 👨‍💻 Author
+# Author
 
 **Hardik Gupta**
 
-Built as a learning project using Python and FastAPI.
+Built as a learning project to practice **Python, OOP, FastAPI, and REST API development**.
