@@ -1,0 +1,111 @@
+[
+    {
+        "title": "Task1",
+        "description": "inital task",
+        "start_date": "2026-07-23",
+        "end_date": "2026-07-23",
+        "id": "TASK001",
+        "created_at": "2026-07-22T18:48:04.468216",
+        "updated_at": "2026-07-23T14:12:24.748355",
+        "status": "Completed",
+        "priority": "Low",
+        "progress": 100,
+        "color": "#4F46E5",
+        "group_id": "GROUP001",
+        "labels": [],
+        "dependencies": [],
+        "is_milestone": true
+    },
+    {
+        "title": "task2",
+        "description": "just task 2",
+        "start_date": "2026-07-20",
+        "end_date": "2026-07-20",
+        "id": "TASK002",
+        "created_at": "2026-07-23T10:51:43.116950",
+        "updated_at": "2026-07-23T14:12:41.066586",
+        "status": "Not Started",
+        "priority": "Medium",
+        "progress": 0,
+        "color": "#4F46E5",
+        "group_id": null,
+        "labels": [],
+        "dependencies": [
+            "TASK001"
+        ],
+        "is_milestone": false
+    },
+    {
+        "title": "task3",
+        "description": "just task 2",
+        "start_date": "2026-07-27",
+        "end_date": "2026-07-27",
+        "id": "TASK003",
+        "created_at": "2026-07-23T10:58:32.599074",
+        "updated_at": "2026-07-23T14:03:41.660292",
+        "status": "In Progress",
+        "priority": "Medium",
+        "progress": 10,
+        "color": "#4F46E5",
+        "group_id": null,
+        "labels": [],
+        "dependencies": [
+            "TASK001"
+        ],
+        "is_milestone": false
+    },
+    {
+        "title": "task 3",
+        "description": "",
+        "start_date": "2026-07-25",
+        "end_date": "2026-07-29",
+        "id": "TASK004",
+        "created_at": "2026-07-23T12:40:02.757616",
+        "updated_at": "2026-07-23T13:13:46.855398",
+        "status": "Not Started",
+        "priority": "Medium",
+        "progress": 0,
+        "color": "#4F46E5",
+        "group_id": null,
+        "labels": [],
+        "dependencies": [],
+        "is_milestone": false
+    },
+    {
+        "title": "task4",
+        "description": "",
+        "start_date": "2026-08-06",
+        "end_date": "2026-08-07",
+        "id": "TASK005",
+        "created_at": "2026-07-23T12:41:25.299053",
+        "updated_at": "2026-07-23T13:13:45.680473",
+        "status": "Not Started",
+        "priority": "Medium",
+        "progress": 0,
+        "color": "#4F46E5",
+        "group_id": null,
+        "labels": [],
+        "dependencies": [
+            "TASK004"
+        ],
+        "is_milestone": false
+    },
+    {
+        "title": "development",
+        "description": "part 1",
+        "start_date": "2026-07-23",
+        "end_date": "2026-07-30",
+        "assignee": "Hardik Gupta",
+        "priority": "High",
+        "color": "#4F46E5",
+        "group_id": "GROUP002",
+        "labels": [],
+        "dependencies": [],
+        "is_milestone": false,
+        "id": "TASK006",
+        "created_at": "2026-07-23T14:01:03.976569",
+        "updated_at": "2026-07-23T14:02:42.207997",
+        "status": "Not Started",
+        "progress": 0
+    }
+]

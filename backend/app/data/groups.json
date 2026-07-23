@@ -1,0 +1,12 @@
+[
+    {
+        "id": "GROUP001",
+        "name": "Advanced Python for Engineering",
+        "color": "#6D6AF0"
+    },
+    {
+        "name": "web development",
+        "color": null,
+        "id": "GROUP002"
+    }
+]
